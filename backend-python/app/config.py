@@ -10,12 +10,15 @@ PORT: int = int(os.getenv("PORT", "8001"))
 ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
 
 # CORS Origins
-cors_raw = os.getenv("CORS_ORIGINS", "http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001")
+cors_raw = os.getenv(
+    "CORS_ORIGINS",
+    "https://beyond-2-d.vercel.app,http://localhost:3000,http://localhost:3001,http://127.0.0.1:3000,http://127.0.0.1:3001",
+)
 CORS_ORIGINS: List[str] = [origin.strip() for origin in cors_raw.split(",") if origin.strip()]
 
 # Vision / AI Configuration
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
-GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-3.1-flash-lite-preview")
+GEMINI_MODEL: str = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
 AI_ENABLED: bool = os.getenv("AI_ENABLED", "true").lower() in ("1", "true", "yes")
 
 # Processing Limits

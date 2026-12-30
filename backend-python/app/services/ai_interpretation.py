@@ -47,6 +47,10 @@ def query_vision_ai_interpretation(
     Extracts room labels, spatial layout, exterior boundaries, and metric dimensions.
     Returns structured JSON layout, or None if unavailable.
     """
+    from ..config import AI_ENABLED, GEMINI_MODEL
+    if not AI_ENABLED:
+        return None
+
     api_key = os.getenv("GEMINI_API_KEY", "")
     if not api_key:
         return None
@@ -166,7 +170,11 @@ CRITICAL ARCHITECTURAL RULES:
             {"inline_data": {"mime_type": full_mime, "data": b64_full}}
         ]
 
-    candidate_models = ["gemini-3.1-flash-lite-preview", "gemini-flash-latest"]
+    candidate_models = list(dict.fromkeys([
+        os.getenv("GEMINI_MODEL", GEMINI_MODEL),
+        "gemini-2.5-flash",
+        "gemini-flash-latest",
+    ]))
 
     for model in candidate_models:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
@@ -187,7 +195,9 @@ CRITICAL ARCHITECTURAL RULES:
         try:
             with urllib.request.urlopen(req, timeout=25) as resp:
                 res = json.loads(resp.read().decode("utf-8"))
-                text = res["candidates"][0]["content"]["parts"][0]["text"]
+                text = res["candidates"][0]["content"]["parts"][0]["text"].strip()
+                if text.startswith("```"):
+                    text = text.split("\n", 1)[-1].rsplit("```", 1)[0].strip()
                 parsed = json.loads(text)
                 if parsed and "rooms" in parsed and len(parsed["rooms"]) > 0:
                     return parsed

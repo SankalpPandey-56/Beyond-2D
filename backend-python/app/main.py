@@ -10,12 +10,13 @@ app = FastAPI(
     version="2.0.0",
 )
 
-# Enable CORS for local Next.js frontends
+# Enable CORS using configured origins (avoid wildcard + credentials spec violation)
+allow_wildcard = "*" in CORS_ORIGINS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # Allow any origin during local dual-testing
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=["*"] if allow_wildcard else CORS_ORIGINS,
+    allow_credentials=not allow_wildcard,
+    allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["*"],
 )
 

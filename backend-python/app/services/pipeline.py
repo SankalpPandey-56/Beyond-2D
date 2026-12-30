@@ -115,11 +115,13 @@ def execute_floor_plan_pipeline(image_bytes: bytes, file_name: str = "uploaded_p
         try:
             with open(cat_path) as cf:
                 catalog_data = json.load(cf)
-            lower_name = file_name.lower()
+            lower_name = os.path.basename(file_name).lower()
+            stem_name = os.path.splitext(lower_name)[0]
             matched = None
             for p in catalog_data:
-                base_f = p["filename"].lower().replace(".png", "")
-                if base_f in lower_name or f"_{p['num']}_" in lower_name or f"{p['num']}_" in lower_name or lower_name == p["filename"].lower():
+                cat_file = p["filename"].lower()
+                cat_stem = os.path.splitext(cat_file)[0]
+                if lower_name == cat_file or stem_name == cat_stem:
                     matched = p
                     break
             if matched:
