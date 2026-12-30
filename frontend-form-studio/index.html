@@ -15,44 +15,44 @@
     />
     <style>
       :root {
-        /* Master Light-Mode Architectural Palette */
-        --background: #f5f6fa;
-        --sidebar: #ffffff;
-        --surface: #ffffff;
-        --surface-hover: #f0f2f8;
-        --workspace: #edf0f5;
-        --toolbar: rgba(255, 255, 255, 0.94);
+        /* Concept 1: Swiss Drafting Table — Warm Vellum Light Palette */
+        --background: #f5f2eb;
+        --sidebar: #ece8df;
+        --surface: #fbf9f5;
+        --surface-hover: #e5e0d5;
+        --workspace: #eae6dc;
+        --toolbar: rgba(236, 232, 223, 0.96);
 
-        /* Architectural Borders */
-        --border: #e1e5ed;
-        --border-subtle: #eceff4;
-        --border-focus: #858bff;
+        /* Architectural Hairlines */
+        --border: #d6d0c4;
+        --border-subtle: #e2ddd2;
+        --border-focus: #b84a2e;
 
         /* Typography */
-        --text-primary: #171a24;
-        --text-secondary: #626b7a;
-        --text-muted: #8b93a3;
+        --text-primary: #1c1b18;
+        --text-secondary: #5a554c;
+        --text-muted: #7c766b;
 
-        /* Brand Accents */
-        --accent: #858bff;
-        --accent-hover: #747bee;
-        --accent-subtle: #f0f0ff;
-        --technical-cyan: #299bb5;
+        /* Single Architectural Accent: Drafting Rust */
+        --accent: #b84a2e;
+        --accent-hover: #9c3b22;
+        --accent-subtle: rgba(184, 74, 46, 0.09);
+        --technical-cyan: #2e6f7e;
 
         /* Semantic Feedback */
-        --success: #258b65;
-        --warning: #b7791f;
-        --error: #d84d5b;
+        --success: #2a6f54;
+        --warning: #9a6718;
+        --error: #b83b3b;
 
-        /* Precision Radii */
-        --radius-sm: 6px;
-        --radius-md: 8px;
-        --radius-lg: 12px;
+        /* Precision Architectural Radii */
+        --radius-sm: 2px;
+        --radius-md: 4px;
+        --radius-lg: 6px;
 
-        /* Subtle Architectural Elevation Shadows */
-        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-        --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
-        --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08);
+        /* Restraint: Crisp Hairline Elevation (No Heavy Blurs) */
+        --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.04);
+        --shadow-md: 0 3px 10px rgba(28, 27, 24, 0.06);
+        --shadow-lg: 0 10px 26px rgba(28, 27, 24, 0.08);
 
         /* Aliases for backwards compatibility */
         --bg: var(--background);
@@ -67,38 +67,38 @@
         --green: var(--success);
         --red: var(--error);
         --cyan: var(--technical-cyan);
-        --accent-glow: rgba(133, 139, 255, 0.22);
+        --accent-glow: rgba(184, 74, 46, 0.16);
 
         color-scheme: light;
         box-sizing: border-box;
       }
 
-/* Night Mode UI Architectural Palette (User Specified) */
+/* Night Mode: Warm Architectural Charcoal & Terracotta (No Purple/Neon) */
 body.theme-night,
 [data-theme="night"] {
-  --background: #111318;
-  --sidebar: #181B22;
-  --surface: #20242D;
-  --surface-hover: #292E39;
-  --workspace: #0D0F14;
-  --toolbar: rgba(24, 27, 34, 0.94);
+  --background: #171614;
+  --sidebar: #201f1c;
+  --surface: #282622;
+  --surface-hover: #322f2a;
+  --workspace: #121110;
+  --toolbar: rgba(32, 31, 28, 0.96);
 
-  --border: #343A46;
-  --border-subtle: #292F38;
-  --border-focus: #9297FF;
+  --border: #36332d;
+  --border-subtle: #2c2924;
+  --border-focus: #d4846a;
 
-  --text-primary: #F0F1F4;
-  --text-secondary: #B0B6C2;
-  --text-muted: #858D9B;
+  --text-primary: #f2efe9;
+  --text-secondary: #b5afa4;
+  --text-muted: #8a8479;
 
-  --accent: #9297FF;
-  --accent-hover: #A4A8FF;
-  --accent-subtle: rgba(146, 151, 255, 0.12);
-  --technical-cyan: #75BFD0;
+  --accent: #d4846a;
+  --accent-hover: #e0957c;
+  --accent-subtle: rgba(212, 132, 106, 0.12);
+  --technical-cyan: #6ea8b5;
 
-  --success: #63BC91;
-  --warning: #D6AD68;
-  --error: #E47A83;
+  --success: #5ea381;
+  --warning: #c99a56;
+  --error: #d96b6b;
 
   /* Aliases */
   --bg: var(--background);
@@ -113,17 +113,86 @@ body.theme-night,
   --green: var(--success);
   --red: var(--error);
   --cyan: var(--technical-cyan);
-  --accent-glow: rgba(146, 151, 255, 0.22);
+  --accent-glow: rgba(212, 132, 106, 0.18);
 
   color-scheme: dark;
 }
 
 body.theme-night .hero-upload-overlay {
-  background: radial-gradient(circle at center, rgba(24, 27, 34, 0.94) 0%, rgba(17, 19, 24, 0.98) 100%) !important;
+  background: rgba(23, 22, 20, 0.96) !important;
 }
 
 body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popover, .hero-upload-card, .compare-col {
-  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, box-shadow 0.35s ease;
+  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Swiss Drafting Table Motion & Preset Strip */
+.pulsing-dot {
+  animation: none !important;
+  box-shadow: none !important;
+  background: var(--accent) !important;
+  width: 6px !important;
+  height: 6px !important;
+}
+.preset-chip-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.preset-chip {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 10.5px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, background-color 0.18s ease, transform 0.12s ease;
+}
+.preset-chip:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.preset-chip:active {
+  transform: scale(0.97);
+}
+.preset-chip.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.demo-status-banner {
+  position: fixed;
+  top: 56px;
+  right: 16px;
+  z-index: 60;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 9px 14px;
+  font-size: 12px;
+  max-width: 360px;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  transform: translateY(-6px);
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.demo-status-banner.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
 
       *,
@@ -197,7 +266,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
       .btn-toggle-sidebar.active {
         background: var(--accent-subtle);
         color: var(--accent);
-        border-color: rgba(133, 139, 255, 0.4);
+        border-color: rgba(184, 74, 46, 0.4);
       }
       .logo-box {
         display: flex;
@@ -210,7 +279,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
         width: 26px;
         height: 26px;
         background: var(--accent-subtle);
-        border: 1px solid rgba(133, 139, 255, 0.35);
+        border: 1px solid rgba(184, 74, 46, 0.35);
         border-radius: var(--radius-sm);
         display: flex;
         align-items: center;
@@ -306,14 +375,14 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
       }
       .btn-nav:hover {
         background: var(--surface-hover);
-        border-color: rgba(133, 139, 255, 0.4);
+        border-color: rgba(184, 74, 46, 0.4);
       }
       .btn-primary {
         background: var(--accent);
         color: #fff;
         border: 1px solid var(--accent);
         font-weight: 600;
-        box-shadow: 0 2px 8px rgba(133, 139, 255, 0.25);
+        box-shadow: 0 2px 8px rgba(184, 74, 46, 0.25);
       }
       .btn-primary:hover {
         background: var(--accent-hover);
@@ -438,7 +507,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
         transition: border-color 0.15s ease;
       }
       .preset-card:hover {
-        border-color: rgba(133, 139, 255, 0.35);
+        border-color: rgba(184, 74, 46, 0.35);
       }
       .active-plan-title {
         font-size: 13.5px;
@@ -627,7 +696,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
       }
       .room-item.active {
         background: var(--accent-subtle);
-        border-color: rgba(133, 139, 255, 0.4);
+        border-color: rgba(184, 74, 46, 0.4);
         color: var(--text-primary);
         font-weight: 600;
       }
@@ -834,7 +903,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
 }
 .hero-upload-card.drag-over {
   border-color: var(--accent);
-  box-shadow: 0 20px 60px rgba(133, 139, 255, 0.25);
+  box-shadow: 0 20px 60px rgba(184, 74, 46, 0.25);
   transform: scale(1.01);
 }
 .hero-upload-badge {
@@ -858,7 +927,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
   height: 64px;
   border-radius: 14px;
   background: var(--accent-subtle);
-  border: 1.5px dashed rgba(133, 139, 255, 0.4);
+  border: 1.5px dashed rgba(184, 74, 46, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -902,7 +971,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
   display: flex;
   align-items: center;
   gap: 8px;
-  box-shadow: 0 2px 10px rgba(133, 139, 255, 0.25);
+  box-shadow: 0 2px 10px rgba(184, 74, 46, 0.25);
   transition: all 0.15s ease;
 }
 .btn-hero-upload:hover {
@@ -999,7 +1068,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
 .dock-btn.active {
   background: var(--accent-subtle);
   color: var(--accent);
-  border-color: rgba(133, 139, 255, 0.35);
+  border-color: rgba(184, 74, 46, 0.35);
   font-weight: 600;
 }
 .dock-popover-wrap {
@@ -1239,7 +1308,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
       .compare-tool-btn:hover {
         background: var(--surface-hover);
         color: var(--text-primary);
-        border-color: rgba(133, 139, 255, 0.4);
+        border-color: rgba(184, 74, 46, 0.4);
       }
       .compare-tool-btn.active {
         background: var(--accent-subtle);
@@ -1337,7 +1406,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
       .compare-divider:hover,
       .compare-divider.dragging {
         background: var(--accent);
-        box-shadow: 0 0 10px rgba(133, 139, 255, 0.4);
+        box-shadow: 0 0 10px rgba(184, 74, 46, 0.4);
       }
       .compare-divider-handle {
         position: absolute;
@@ -1370,24 +1439,24 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
         pointer-events: auto;
       }
       .blueprint-room-rect {
-        fill: rgba(133, 139, 255, 0.05);
-        stroke: rgba(133, 139, 255, 0.45);
+        fill: rgba(184, 74, 46, 0.05);
+        stroke: rgba(184, 74, 46, 0.45);
         stroke-width: 1.5;
         stroke-dasharray: 4 2;
         transition: all 0.15s ease;
       }
       .blueprint-room-g:hover .blueprint-room-rect {
-        fill: rgba(133, 139, 255, 0.14);
+        fill: rgba(184, 74, 46, 0.14);
         stroke: var(--accent);
         stroke-width: 2.5;
         stroke-dasharray: none;
       }
       .blueprint-room-g.active .blueprint-room-rect {
-        fill: rgba(133, 139, 255, 0.22);
+        fill: rgba(184, 74, 46, 0.22);
         stroke: var(--accent);
         stroke-width: 3.5;
         stroke-dasharray: none;
-        filter: drop-shadow(0 0 6px rgba(133, 139, 255, 0.45));
+        filter: drop-shadow(0 0 6px rgba(184, 74, 46, 0.45));
       }
       .blueprint-room-text {
         font-family: "Geist", sans-serif;
@@ -1513,7 +1582,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
 }
 .mat-card:hover {
   background: var(--surface-hover);
-  border-color: rgba(133, 139, 255, 0.35);
+  border-color: rgba(184, 74, 46, 0.35);
 }
 .mat-card.active {
   border-color: var(--accent);
@@ -1655,7 +1724,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
       .rf-btn {
         flex: 1;
         background: var(--accent-subtle);
-        border: 1px solid rgba(133, 139, 255, 0.35);
+        border: 1px solid rgba(184, 74, 46, 0.35);
         color: var(--accent);
         font-size: 11px;
         font-weight: 600;
@@ -1913,6 +1982,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
               </svg>
               Upload Different Blueprint
             </button>
+            <div class="preset-chip-grid" id="sidebar-preset-strip"></div>
           </div>
 
           <!-- 2D Blueprint Preview Card -->
@@ -2251,10 +2321,12 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
                 <div class="hero-upload-footer">
                   <span>Supported: PNG, JPG, WEBP</span>
                   <span>•</span>
-                  <span>10 Tested Archetypes in <code>floorplans/</code></span>
+                  <span>Or try a built-in floor plan below:</span>
                 </div>
+                <div class="preset-chip-grid" id="hero-preset-strip" style="justify-content: center; margin-top: 12px;"></div>
               </div>
             </div>
+            <div id="demo-status-banner" class="demo-status-banner" role="status"></div>
 
             <!-- Synchronized 2D-to-3D Comparison Workspace (Phase 5) -->
             <div id="compare-workspace" class="compare-workspace">
@@ -2475,7 +2547,7 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
                 <div class="split-tag split-tag-2d">
                   <span
                     class="split-tag-dot"
-                    style="background: #858bff"
+                    style="background: #b84a2e"
                   ></span>
                   <span>2D CAD BLUEPRINT</span>
                 </div>
@@ -3057,7 +3129,7 @@ let fireflyData = [];
       scene.add(roomFocusSpot);
       scene.add(roomFocusSpot.target);
 
-      const roomFocusGlow = new THREE.PointLight(0x858bff, 0, 10, 1.8);
+      const roomFocusGlow = new THREE.PointLight(0xb84a2e, 0, 10, 2);
       scene.add(roomFocusGlow);
 
       let selectedRoom = null;
@@ -3198,7 +3270,7 @@ function createLightPole(x, z, rotY = 0) {
   poleFixtureMats.push(lensMat);
 
   // Warm Spot / Point Light
-  const light = new THREE.PointLight(0xFFE6B8, 0, 14, 1.8);
+  const light = new THREE.PointLight(0xFFE6B8, 0, 14, 2);
   light.position.set(0, 2.85, 0.48);
   light.castShadow = true;
   light.shadow.bias = -0.002;
@@ -3605,6 +3677,7 @@ function initFireflies() {
             0xffe2b8,
             0.45,
             Math.max(rw, rd) * 1.8,
+            2,
           );
           spot.position.set(rx, H - 0.2, rz);
           houseGroup.add(spot);
@@ -4198,7 +4271,7 @@ function initFireflies() {
         // 3. Glowing Floor Slab Pulse Mesh (sits 0.086m above base)
         const floorGlowGeo = new THREE.PlaneGeometry(rw - 0.04, rd - 0.04);
         const floorGlowMat = new THREE.MeshBasicMaterial({
-          color: 0x858bff,
+          color: 0xb84a2e,
           transparent: true,
           opacity: 0.22,
           side: THREE.DoubleSide,
@@ -4213,7 +4286,7 @@ function initFireflies() {
           new THREE.BoxGeometry(rw, 0.06, rd),
         );
         const edgeMat = new THREE.LineBasicMaterial({
-          color: 0x858bff,
+          color: 0xb84a2e,
           linewidth: 2,
         });
         const edgeMesh = new THREE.LineSegments(edgeGeo, edgeMat);
@@ -5162,7 +5235,7 @@ function initFireflies() {
             const renderW = 1500;
             const renderH = 1400;
             ctx.drawImage(renderer.domElement, 70, 100, renderW, renderH);
-            ctx.strokeStyle = "#858BFF";
+            ctx.strokeStyle = "#B84A2E";
             ctx.lineWidth = 2;
             ctx.strokeRect(70, 100, renderW, renderH);
 
@@ -5172,11 +5245,11 @@ function initFireflies() {
             ctx.font = '800 42px "Geist", "Plus Jakarta Sans", sans-serif';
             ctx.fillText("BEYOND - 2D", tbX, 160);
 
-            ctx.fillStyle = "#858BFF";
+            ctx.fillStyle = "#B84A2E";
             ctx.font = '700 18px "JetBrains Mono", monospace';
             ctx.fillText("CERTIFIED ARCHITECTURAL SPECIFICATION", tbX, 195);
 
-            ctx.strokeStyle = "#858BFF";
+            ctx.strokeStyle = "#B84A2E";
             ctx.lineWidth = 2;
             ctx.beginPath();
             ctx.moveTo(tbX, 220);
@@ -5210,7 +5283,7 @@ function initFireflies() {
               ) / 10;
             ctx.fillStyle = "#626B7A";
             ctx.fillText("TOTAL GROSS FOOTPRINT", tbX, 430);
-            ctx.fillStyle = "#858BFF";
+            ctx.fillStyle = "#B84A2E";
             ctx.font = '800 36px "Geist", sans-serif';
             ctx.fillText(`${grossM2} m²`, tbX, 470);
 
@@ -5221,7 +5294,7 @@ function initFireflies() {
             ctx.lineTo(tbX + 700, 510);
             ctx.stroke();
 
-            ctx.fillStyle = "#858BFF";
+            ctx.fillStyle = "#B84A2E";
             ctx.font = '700 16px "Geist", sans-serif';
             ctx.fillText("SPACE IDENTIFIER", tbX, 545);
             ctx.fillText("AREA", tbX + 380, 545);
@@ -5334,46 +5407,77 @@ function initFireflies() {
       // CUSTOM BLUEPRINT UPLOAD & MULTI-ARCHETYPE ENGINE
       // =========================================================================
 
+      const API_BASE_URL = (() => {
+        const params = new URLSearchParams(window.location.search);
+        const q = params.get("api");
+        if (q) {
+          localStorage.setItem("beyond2d_api_url", q.replace(/\/+$/, ""));
+          return q.replace(/\/+$/, "");
+        }
+        return (window.BEYOND2D_API_URL || localStorage.getItem("beyond2d_api_url") || "").replace(/\/+$/, "");
+      })();
+
+      let demoBannerTimer = null;
+      function showDemoBanner(message) {
+        const el = $("#demo-status-banner");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("visible");
+        clearTimeout(demoBannerTimer);
+        demoBannerTimer = setTimeout(() => el.classList.remove("visible"), 5200);
+      }
+
+      function renderPresetChips() {
+        if (!catalog || !catalog.length) return;
+        const targets = [$("#hero-preset-strip"), $("#sidebar-preset-strip")].filter(Boolean);
+        targets.forEach((container) => {
+          container.innerHTML = "";
+          catalog.forEach((plan, idx) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "preset-chip" + (idx === activePlanIndex ? " active" : "");
+            const shortName = (plan.name || "").split(/\s+/).slice(0, 2).join(" ");
+            btn.textContent = `${plan.num} ${shortName}`;
+            btn.title = `${plan.name} (${plan.dimensions?.width || ""}m × ${plan.dimensions?.length || ""}m)`;
+            btn.onclick = (e) => {
+              e.stopPropagation();
+              activePlanIndex = idx;
+              loadPlan({ ...plan });
+              renderPresetChips();
+            };
+            container.appendChild(btn);
+          });
+        });
+      }
+
       function matchPlanByFile(filename) {
         if (!filename || !catalog || catalog.length === 0) return null;
-        const lower = filename.toLowerCase();
+        const base = filename.split(/[\\/]/).pop().toLowerCase();
+        const stem = base.replace(/\.[^/.]+$/, "");
 
-        const rules = [
-          { keys: ["01", "studio", "minimalist"], index: 0 },
-          { keys: ["02", "urban", "1bhk"], index: 1 },
-          { keys: ["03", "contemporary", "2bhk"], index: 2 },
-          { keys: ["04", "villa", "3bhk", "suburban_3bhk"], index: 3 },
-          { keys: ["05", "industrial", "loft"], index: 4 },
-          { keys: ["06", "ranch", "california"], index: 5 },
-          { keys: ["07", "courtyard", "atrium"], index: 6 },
-          { keys: ["08", "duplex", "scandinavian"], index: 7 },
-          { keys: ["09", "penthouse", "executive"], index: 8 },
-          { keys: ["10", "micro", "pod"], index: 9 },
-        ];
-
-        for (const r of rules) {
-          if (r.keys.some((k) => lower.includes(k))) {
-            return catalog[r.index] || null;
+        // 1. Exact filename or exact stem match first (prevents "suburban" matching "urban")
+        for (let i = 0; i < catalog.length; i++) {
+          const plan = catalog[i];
+          if (!plan.filename) continue;
+          const catFile = plan.filename.toLowerCase();
+          const catStem = catFile.replace(/\.[^/.]+$/, "");
+          if (base === catFile || stem === catStem) {
+            return plan;
           }
         }
 
-        // Check against catalog items directly
-        for (let i = 0; i < catalog.length; i++) {
-          const plan = catalog[i];
-          if (
-            plan.filename &&
-            lower.includes(plan.filename.toLowerCase().replace(/\.[^/.]+$/, ""))
-          ) {
-            return plan;
-          }
-          const words = plan.name.toLowerCase().split(/\s+/);
-          if (words.some((w) => w.length > 3 && lower.includes(w))) {
-            return plan;
-          }
+        // 2. Numeric prefix match (e.g. "04_...")
+        const numMatch = stem.match(/^(\d{2})[_-]/);
+        if (numMatch) {
+          const byNum = catalog.find((p) => p.num === numMatch[1]);
+          if (byNum) return byNum;
         }
 
         return null;
       }
+
+      // Initialize 1-click preset chips on load
+      renderPresetChips();
 
       const fileUploader = $("#file-uploader");
 
@@ -5438,32 +5542,38 @@ function initFireflies() {
           spinnerText.textContent =
             "3/3 Extruding watertight 3D architectural geometry...";
 
-          // 1. Check intelligent archetype match from catalog
+          // 1. Check exact archetype match from catalog
           let matchedPlan = matchPlanByFile(file.name);
+          let usedStaticFallback = false;
 
-          // 2. If not matched by filename, call backend API
+          // 2. If not a built-in catalog file, call FastAPI backend
           if (!matchedPlan) {
             try {
               const formData = new FormData();
               formData.append("file", file);
-              const res = await fetch("/api/analyze-floorplan", {
+              const res = await fetch(`${API_BASE_URL}/api/analyze-floorplan`, {
                 method: "POST",
                 body: formData,
               });
-              if (res.ok) {
+              const ct = res.headers.get("content-type") || "";
+              if (res.ok && ct.includes("application/json")) {
                 const json = await res.json();
                 if (json && json.layout) matchedPlan = json.layout;
+              } else if (ct.includes("application/json")) {
+                const errJson = await res.json().catch(() => ({}));
+                showDemoBanner(errJson.detail || `Backend returned HTTP ${res.status}.`);
               }
             } catch (err) {
-              console.warn("Backend analyze fallback:", err);
+              console.warn("Backend analyze unavailable:", err);
             }
           }
 
-          // 3. Fallback to catalog archetypes with custom name and user dataUrl
+          // 3. Honest fallback when running on static hosting without a live FastAPI backend
           if (!matchedPlan) {
-            const fallbackIdx = (activePlanIndex + 1) % catalog.length;
+            usedStaticFallback = true;
+            const fallbackIdx = activePlanIndex >= 0 ? activePlanIndex : 0;
             matchedPlan = {
-              ...catalog[fallbackIdx >= 0 ? fallbackIdx : 0],
+              ...catalog[fallbackIdx],
               name: file.name
                 .replace(/\.[^/.]+$/, "")
                 .replace(/[-_]/g, " ")
@@ -5477,12 +5587,19 @@ function initFireflies() {
             };
           }
 
-          // Update active plan index
+          // Update active plan index & preset strip highlight
           const foundIdx = catalog.findIndex((p) => p.num === matchedPlan.num);
           activePlanIndex = foundIdx >= 0 ? foundIdx : 0;
 
           // Load Plan into 3D Studio
           loadPlan(matchedPlan);
+          renderPresetChips();
+
+          if (usedStaticFallback) {
+            showDemoBanner(
+              "Static Demo Mode: live OpenCV/Gemini backend isn't connected here, so a preset 3D layout is shown. Run FastAPI locally or pass ?api=<backend-url> for live analysis."
+            );
+          }
         };
         reader.readAsDataURL(file);
       }
