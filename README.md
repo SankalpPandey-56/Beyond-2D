@@ -220,7 +220,7 @@ Beyond-2D/
 
 ## 👥 Contributors
 
-- **Sankalp Pandey** ([@SankalpPandey-56](https://github.com/SankalpPandey-56)) — Core Architecture, Computer Vision & 3D WebGL Pipeline
+- **Sankalp Pandey** ([@SankalpPandey-56](https://github.com/SankalpPandey-56)) — Core Architecture, Computer Vision & 3D WebGL Pipeline.
 - Built with passion as part of the **Hacktober** initiative.
 
 ---
