@@ -5453,7 +5453,7 @@ function initFireflies() {
 
             // Download
             const link = document.createElement("a");
-            link.download = `BEYOND-2D_${currentPlan.name.replace(/\s+/g, "_")}_Presentation_Sheet.png`;
+            link.download = `BEYOND-2D_${(currentPlan.name || "Custom_Blueprint").replace(/\s+/g, "_")}_Presentation_Sheet.png`;
             link.href = sheet.toDataURL("image/png");
             link.click();
             spinner.classList.remove("active");
@@ -5495,7 +5495,7 @@ function initFireflies() {
                 const blob = new Blob([glbData], { type: "model/gltf-binary" });
                 const link = document.createElement("a");
                 link.href = URL.createObjectURL(blob);
-                link.download = `BEYOND-2D_${currentPlan.name.replace(/\s+/g, "_")}_Model.glb`;
+                link.download = `BEYOND-2D_${(currentPlan.name || "Custom_Blueprint").replace(/\s+/g, "_")}_Model.glb`;
                 link.click();
                 spinner.classList.remove("active");
               },
@@ -5795,13 +5795,19 @@ function initFireflies() {
           } else {
             matchedPlan = {
               ...matchedPlan,
+              name:
+                matchedPlan.name ||
+                file.name
+                  .replace(/\.[^/.]+$/, "")
+                  .replace(/[-_]/g, " ")
+                  .replace(/\b\w/g, (c) => c.toUpperCase()),
               imagePath: dataUrl,
             };
           }
 
-          // Update active plan index & preset strip highlight
-          const foundIdx = catalog.findIndex((p) => p.num === matchedPlan.num);
-          activePlanIndex = foundIdx >= 0 ? foundIdx : 0;
+          // Update active plan index & preset strip highlight (-1 if custom upload)
+          const foundIdx = catalog.findIndex((p) => p.num && p.num === matchedPlan.num);
+          activePlanIndex = foundIdx;
 
           // Load Plan into 3D Studio
           loadPlan(matchedPlan);
