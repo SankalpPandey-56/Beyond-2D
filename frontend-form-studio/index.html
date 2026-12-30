@@ -5744,14 +5744,17 @@ function initFireflies() {
           let matchedPlan = matchPlanByFile(file.name);
           let usedStaticFallback = false;
 
-          // 2. If not a built-in catalog file, call FastAPI backend
+          // 2. If not a built-in catalog file, call FastAPI backend (with 12s timeout so spinner never hangs)
           if (!matchedPlan) {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 12000);
             try {
               const formData = new FormData();
               formData.append("file", file);
               const res = await fetch(`${API_BASE_URL}/api/analyze-floorplan`, {
                 method: "POST",
                 body: formData,
+                signal: ctrl.signal,
               });
               const ct = res.headers.get("content-type") || "";
               if (res.ok && ct.includes("application/json")) {
@@ -5763,6 +5766,8 @@ function initFireflies() {
               }
             } catch (err) {
               console.warn("Backend analyze unavailable:", err);
+            } finally {
+              clearTimeout(timer);
             }
           }
 
