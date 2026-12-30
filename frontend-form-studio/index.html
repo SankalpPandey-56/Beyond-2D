@@ -188,6 +188,96 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
   transform: translateY(0);
   pointer-events: auto;
 }
+/* Drag & Drop Upload Menu Modal */
+.upload-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(28, 27, 24, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.upload-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.upload-modal {
+  width: 480px;
+  max-width: calc(100vw - 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 20px 22px 22px;
+  transform: translateY(8px);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.upload-modal-backdrop.active .upload-modal {
+  transform: translateY(0);
+}
+.upload-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.upload-modal-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.upload-modal-close {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+.upload-modal-close:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+.upload-modal-drop {
+  position: relative;
+  border: 1.5px dashed var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+  padding: 32px 20px;
+  text-align: center;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.upload-modal-drop:hover,
+.upload-modal-drop.drag-over {
+  border-color: var(--accent);
+  background: var(--accent-subtle);
+}
+.upload-modal-drop input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.upload-modal-drop-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+.upload-modal-drop-sub {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     transition-duration: 0.01ms !important;
@@ -2948,6 +3038,21 @@ body, nav, aside.sidebar-left, .preset-card, .param-box, .dock-bar, .dock-popove
 </div>
 
     <!-- Loading Spinner Modal -->
+    <!-- Drag & Drop Upload Menu Modal -->
+    <div id="upload-modal-backdrop" class="upload-modal-backdrop" aria-hidden="true">
+      <div class="upload-modal" role="dialog" aria-modal="true" aria-label="Upload 2D Blueprint">
+        <div class="upload-modal-head">
+          <span class="upload-modal-title">Upload 2D Blueprint</span>
+          <button type="button" class="upload-modal-close" id="btn-close-upload-modal" aria-label="Close">×</button>
+        </div>
+        <div class="upload-modal-drop" id="modal-drop-area">
+          <input type="file" id="modal-file-input" accept="image/png,image/jpeg,image/webp,image/bmp" />
+          <div class="upload-modal-drop-label">Drop your floor plan here or click to browse</div>
+          <div class="upload-modal-drop-sub">PNG · JPG · WEBP · or press Cmd+V / Ctrl+V to paste</div>
+        </div>
+      </div>
+    </div>
+
     <div id="spinner-modal">
       <div class="loading-ring"></div>
       <div id="spinner-text">Rebuilding Architectural Model...</div>
@@ -5481,12 +5586,72 @@ function initFireflies() {
 
       const fileUploader = $("#file-uploader");
 
+      // Drag & Drop Upload Menu Modal controls
+      const uploadModalBackdrop = $("#upload-modal-backdrop");
+      const modalDropArea = $("#modal-drop-area");
+      const modalFileInput = $("#modal-file-input");
+
+      function openUploadModal() {
+        if (!uploadModalBackdrop) {
+          fileUploader.click();
+          return;
+        }
+        uploadModalBackdrop.classList.add("active");
+        uploadModalBackdrop.setAttribute("aria-hidden", "false");
+      }
+      function closeUploadModal() {
+        if (!uploadModalBackdrop) return;
+        uploadModalBackdrop.classList.remove("active");
+        uploadModalBackdrop.setAttribute("aria-hidden", "true");
+      }
+
+      if ($("#btn-close-upload-modal")) {
+        $("#btn-close-upload-modal").onclick = closeUploadModal;
+      }
+      if (uploadModalBackdrop) {
+        uploadModalBackdrop.onclick = (e) => {
+          if (e.target === uploadModalBackdrop) closeUploadModal();
+        };
+      }
+      if (modalFileInput) {
+        modalFileInput.onchange = (e) => {
+          if (e.target.files && e.target.files[0]) {
+            const f = e.target.files[0];
+            modalFileInput.value = "";
+            closeUploadModal();
+            handleBlueprintUpload(f);
+          }
+        };
+      }
+      if (modalDropArea) {
+        modalDropArea.addEventListener("dragover", () => modalDropArea.classList.add("drag-over"));
+        modalDropArea.addEventListener("dragleave", () => modalDropArea.classList.remove("drag-over"));
+        modalDropArea.addEventListener("drop", () => modalDropArea.classList.remove("drag-over"));
+      }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeUploadModal();
+      });
+      document.addEventListener("paste", (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.kind === "file" && item.type.startsWith("image/")) {
+            const f = item.getAsFile();
+            if (f) {
+              closeUploadModal();
+              handleBlueprintUpload(f);
+              break;
+            }
+          }
+        }
+      });
+
       // Bind all file picker triggers
-      $("#btn-upload-plan").onclick = () => fileUploader.click();
+      $("#btn-upload-plan").onclick = openUploadModal;
       $("#btn-hero-browse").onclick = () => fileUploader.click();
-      $("#btn-change-plan").onclick = () => fileUploader.click();
-      $("#blueprint-placeholder-prompt").onclick = () => fileUploader.click();
-      $("#dropzone-area").onclick = () => fileUploader.click();
+      $("#btn-change-plan").onclick = openUploadModal;
+      $("#blueprint-placeholder-prompt").onclick = openUploadModal;
+      $("#dropzone-area").onclick = openUploadModal;
       $("#btn-logo-home").onclick = () => resetToEmptyState();
 
       fileUploader.onchange = (e) => {
