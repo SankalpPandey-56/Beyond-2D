@@ -5512,6 +5512,11 @@ function initFireflies() {
       // CUSTOM BLUEPRINT UPLOAD & MULTI-ARCHETYPE ENGINE
       // =========================================================================
 
+      const DEFAULT_PROD_API =
+        window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+          ? ""
+          : "https://beyond-2d-api.onrender.com";
+
       const API_BASE_URL = (() => {
         const params = new URLSearchParams(window.location.search);
         const q = params.get("api");
@@ -5519,7 +5524,11 @@ function initFireflies() {
           localStorage.setItem("beyond2d_api_url", q.replace(/\/+$/, ""));
           return q.replace(/\/+$/, "");
         }
-        return (window.BEYOND2D_API_URL || localStorage.getItem("beyond2d_api_url") || "").replace(/\/+$/, "");
+        return (
+          window.BEYOND2D_API_URL ||
+          localStorage.getItem("beyond2d_api_url") ||
+          DEFAULT_PROD_API
+        ).replace(/\/+$/, "");
       })();
 
       let demoBannerTimer = null;
@@ -5744,10 +5753,10 @@ function initFireflies() {
           let matchedPlan = matchPlanByFile(file.name);
           let usedStaticFallback = false;
 
-          // 2. If not a built-in catalog file, call FastAPI backend (with 12s timeout so spinner never hangs)
+          // 2. If not a built-in catalog file, call FastAPI backend (35s timeout for Render cold starts)
           if (!matchedPlan) {
             const ctrl = new AbortController();
-            const timer = setTimeout(() => ctrl.abort(), 12000);
+            const timer = setTimeout(() => ctrl.abort(), 35000);
             try {
               const formData = new FormData();
               formData.append("file", file);
