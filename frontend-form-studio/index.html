@@ -5495,26 +5495,56 @@ function initFireflies() {
         }
       };
 
-      // Global Drag & Drop Support
+      // Global Drag & Drop Support (flicker-free + supports files & DataTransferItems)
       const heroCard = $("#hero-dropzone");
-      ["dragenter", "dragover"].forEach((n) => {
-        window.addEventListener(n, (e) => {
-          e.preventDefault();
-          if (heroCard) heroCard.classList.add("drag-over");
-          $("#dropzone-area").style.borderColor = "var(--accent)";
-        });
-      });
-      ["dragleave", "drop"].forEach((n) => {
-        window.addEventListener(n, (e) => {
-          e.preventDefault();
-          if (heroCard) heroCard.classList.remove("drag-over");
-          $("#dropzone-area").style.borderColor = "";
-        });
-      });
-      window.addEventListener("drop", (e) => {
+      const dropzoneArea = $("#dropzone-area");
+      let dragDepth = 0;
+
+      const setDragHighlight = (on) => {
+        if (heroCard) heroCard.classList.toggle("drag-over", on);
+        if (dropzoneArea) dropzoneArea.style.borderColor = on ? "var(--accent)" : "";
+      };
+
+      document.addEventListener("dragenter", (e) => {
         e.preventDefault();
-        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) {
-          handleBlueprintUpload(e.dataTransfer.files[0]);
+        e.stopPropagation();
+        dragDepth++;
+        setDragHighlight(true);
+      });
+
+      document.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
+        setDragHighlight(true);
+      });
+
+      document.addEventListener("dragleave", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) setDragHighlight(false);
+      });
+
+      document.addEventListener("drop", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dragDepth = 0;
+        setDragHighlight(false);
+
+        let droppedFile = null;
+        if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
+          droppedFile = e.dataTransfer.files[0];
+        } else if (e.dataTransfer?.items) {
+          for (const item of e.dataTransfer.items) {
+            if (item.kind === "file") {
+              droppedFile = item.getAsFile();
+              break;
+            }
+          }
+        }
+        if (droppedFile) {
+          handleBlueprintUpload(droppedFile);
         }
       });
 
