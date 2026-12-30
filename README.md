@@ -60,7 +60,7 @@ Reading traditional 2D architectural blueprints is challenging for non-specialis
   - Interactive Mini-Radar spatial floor map in the corner tracking player position and viewing direction.
   - Fully navigable on desktop via **WASD / Arrow Keys** and mouse look.
 - **☀️ Real-Time Sun Path Heliodon**:
-  - Dynamic solar slider simulating daylight color temperatures ($2800\text{ K}$ golden hour to $6500\text{ K}$ midday) and physical cast shadow angles.
+  - Dynamic solar slider simulating daylight color temperatures ($2800\text{ K}$ golden hour to $6500\text{ K}$ midday) and physical cast shadow angles, to get proper view of how the colours would reflect light, to see the shadows.
 - **📏 Live Parametric Dimension Controls**:
   - Real-time sliders for width ($X$), length ($Z$), wall height ($Y$), and wall thickness with instant 3D mesh regeneration.
 - **💾 Multi-Format Architectural Export**:
