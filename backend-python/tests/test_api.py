@@ -65,6 +65,47 @@ class TestBeyond2DAPI(unittest.TestCase):
             asyncio.run(analyze_floorplan(_json_request({}), file=upload))
         self.assertEqual(ctx.exception.status_code, 400)
 
+    def test_analyze_blank_image_returns_400(self):
+        import cv2
+        import numpy as np
+        blank = np.full((400, 500, 3), 255, dtype=np.uint8)
+        _, buf = cv2.imencode(".png", blank)
+        upload = UploadFile(filename="blank.png", file=io.BytesIO(buf.tobytes()))
+        with self.assertRaises(HTTPException) as ctx:
+            asyncio.run(analyze_floorplan(_json_request({}), file=upload))
+        self.assertEqual(ctx.exception.status_code, 400)
+
+    def test_analyze_dark_cad_and_transparent_rgba(self):
+        import cv2
+        import numpy as np
+        from PIL import Image, ImageDraw
+
+        # Dark-mode CAD (white walls on dark navy)
+        dark = np.full((600, 800, 3), (35, 22, 15), dtype=np.uint8)
+        cv2.rectangle(dark, (100, 100), (700, 500), (240, 240, 240), 10)
+        cv2.line(dark, (400, 100), (400, 500), (240, 240, 240), 8)
+        cv2.line(dark, (100, 300), (700, 300), (240, 240, 240), 8)
+        _, buf_d = cv2.imencode(".png", dark)
+        resp_d = asyncio.run(
+            analyze_floorplan(_json_request({}), file=UploadFile(filename="dark_cad.png", file=io.BytesIO(buf_d.tobytes())))
+        )
+        self.assertEqual(resp_d.status_code, 200)
+        self.assertEqual(len(json.loads(resp_d.body)["layout"]["rooms"]), 4)
+
+        # Transparent RGBA PNG (black walls on alpha=0)
+        im = Image.new("RGBA", (800, 600), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        d.rectangle([100, 100, 700, 500], outline=(0, 0, 0, 255), width=10)
+        d.line([400, 100, 400, 500], fill=(0, 0, 0, 255), width=8)
+        d.line([100, 300, 700, 300], fill=(0, 0, 0, 255), width=8)
+        buf_t = io.BytesIO()
+        im.save(buf_t, format="PNG")
+        resp_t = asyncio.run(
+            analyze_floorplan(_json_request({}), file=UploadFile(filename="rgba_plan.png", file=io.BytesIO(buf_t.getvalue())))
+        )
+        self.assertEqual(resp_t.status_code, 200)
+        self.assertEqual(len(json.loads(resp_t.body)["layout"]["rooms"]), 4)
+
     def test_analyze_valid_blueprint_and_export(self):
         with open(self.sample_path, "rb") as f:
             img_bytes = f.read()

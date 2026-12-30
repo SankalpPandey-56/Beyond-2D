@@ -132,12 +132,26 @@ def preprocess_floor_plan_image(image_bytes: bytes) -> PreprocessingResult:
         raise ValueError(f"File size exceeds maximum limit of {MAX_FILE_SIZE_BYTES // (1024*1024)}MB.")
 
     nparr = np.frombuffer(image_bytes, np.uint8)
-    img_bgr = cv2.imdecode(nparr, cv2.IMREAD_COLOR)
+    raw = cv2.imdecode(nparr, cv2.IMREAD_UNCHANGED)
 
-    if img_bgr is None:
+    if raw is None:
         raise ValueError("Could not decode image bytes into valid image array.")
 
+    # Composite RGBA/transparent PNGs onto white background so dark walls stay visible
+    if raw.ndim == 3 and raw.shape[2] == 4:
+        alpha = raw[:, :, 3:4].astype(np.float32) / 255.0
+        rgb = raw[:, :, :3].astype(np.float32)
+        white = np.full_like(rgb, 255.0)
+        img_bgr = np.clip(rgb * alpha + white * (1.0 - alpha), 0, 255).astype(np.uint8)
+        warnings.append("Composited transparent alpha channel onto white background.")
+    elif raw.ndim == 2:
+        img_bgr = cv2.cvtColor(raw, cv2.COLOR_GRAY2BGR)
+    else:
+        img_bgr = raw[:, :, :3]
+
     h, w = img_bgr.shape[:2]
+    if w < 32 or h < 32:
+        raise ValueError(f"Image resolution ({w}x{h}) is too small for floor plan analysis.")
     if max(w, h) > MAX_IMAGE_DIM:
         warnings.append(f"Image dimension ({w}x{h}) exceeds recommended max {MAX_IMAGE_DIM}px; scaling down proportionally.")
         scale = MAX_IMAGE_DIM / float(max(w, h))
@@ -146,6 +160,15 @@ def preprocess_floor_plan_image(image_bytes: bytes) -> PreprocessingResult:
 
     # Convert to grayscale
     gray = cv2.cvtColor(img_bgr, cv2.COLOR_BGR2GRAY)
+
+    # Reject blank / solid-color images instead of fabricating fake rooms
+    if float(np.std(gray)) < 3.0:
+        raise ValueError("No architectural walls detected (image appears blank or uniform). Please upload a 2D floor plan.")
+
+    # Auto-invert dark-mode CAD blueprints (light lines on dark background)
+    if float(np.median(gray)) < 110.0:
+        gray = 255 - gray
+        warnings.append("Detected dark-mode blueprint; inverted luminance for wall extraction.")
 
     # Edge-preserving noise reduction
     filtered = cv2.bilateralFilter(gray, d=5, sigmaColor=50, sigmaSpace=50)

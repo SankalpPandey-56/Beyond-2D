@@ -31,34 +31,50 @@ def extract_rooms_from_image_cv(clean_gray: np.ndarray, bbox: Tuple[int, int, in
     y2 = min(h, by + bh + pad)
     crop = clean_gray[y1:y2, x1:x2]
 
-    _, binary = cv2.threshold(crop, 210, 255, cv2.THRESH_BINARY_INV)
+    # Downscale large crops for fast, consistent morphological room extraction
+    ch, cw = crop.shape[:2]
+    work_scale = 1.0
+    if max(cw, ch) > 1024:
+        work_scale = 1024.0 / float(max(cw, ch))
+        work_crop = cv2.resize(crop, (int(cw * work_scale), int(ch * work_scale)), interpolation=cv2.INTER_AREA)
+    else:
+        work_crop = crop
 
-    # Morphological closing to seal walls, doors, and eliminate internal text/furniture noise
-    kernel_size = max(9, int(min(bw, bh) * 0.025))
-    kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (kernel_size, kernel_size))
-    closed = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, kernel)
-    inv = 255 - closed
+    wh, ww = work_crop.shape[:2]
+    bg_blur = cv2.GaussianBlur(work_crop, (0, 0), sigmaX=max(15, min(ww, wh) // 16))
+    norm_crop = cv2.divide(work_crop, np.maximum(bg_blur, 1), scale=255)
+    _, binary = cv2.threshold(norm_crop, 0, 255, cv2.THRESH_BINARY_INV + cv2.THRESH_OTSU)
 
-    num_labels, labels, stats, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
-    total_area = crop.shape[0] * crop.shape[1]
-
-    # Collect valid components that have realistic room sizes (minimum 5% of building area, maximum 85%)
-    valid_components = []
-    min_room_area = total_area * 0.05
+    total_area = wh * ww
+    min_room_area = total_area * 0.04
     max_room_area = total_area * 0.85
 
-    for i in range(1, num_labels):
-        area = stats[i, cv2.CC_STAT_AREA]
-        rx_c = stats[i, cv2.CC_STAT_LEFT]
-        ry_c = stats[i, cv2.CC_STAT_TOP]
-        rw_c = stats[i, cv2.CC_STAT_WIDTH]
-        rh_c = stats[i, cv2.CC_STAT_HEIGHT]
-        # Skip image border / background component
-        if rx_c <= 2 and ry_c <= 2 and rw_c >= crop.shape[1] - 4 and rh_c >= crop.shape[0] - 4:
-            continue
+    def _find_components(frac: float):
+        ks = max(9, int(min(ww, wh) * frac))
+        if ks % 2 == 0:
+            ks += 1
+        k = cv2.getStructuringElement(cv2.MORPH_RECT, (ks, ks))
+        closed = cv2.morphologyEx(binary, cv2.MORPH_CLOSE, k)
+        inv = 255 - closed
+        n_lbl, _, st, _ = cv2.connectedComponentsWithStats(inv, connectivity=4)
+        found = []
+        for i in range(1, n_lbl):
+            area = st[i, cv2.CC_STAT_AREA]
+            rx_c = st[i, cv2.CC_STAT_LEFT]
+            ry_c = st[i, cv2.CC_STAT_TOP]
+            rw_c = st[i, cv2.CC_STAT_WIDTH]
+            rh_c = st[i, cv2.CC_STAT_HEIGHT]
+            if rx_c <= 2 and ry_c <= 2 and rw_c >= ww - 4 and rh_c >= wh - 4:
+                continue
+            if min_room_area <= area <= max_room_area:
+                found.append((area, i, int(rx_c / work_scale), int(ry_c / work_scale), int(rw_c / work_scale), int(rh_c / work_scale)))
+        return found
 
-        if min_room_area <= area <= max_room_area:
-            valid_components.append((area, i, rx_c, ry_c, rw_c, rh_c))
+    valid_components = _find_components(0.025)
+    if len(valid_components) < 4:
+        wider = _find_components(0.09)
+        if len(wider) > len(valid_components):
+            valid_components = wider
 
     # Sort by area descending, take at most 6 largest genuine rooms
     valid_components.sort(key=lambda x: x[0], reverse=True)
@@ -90,7 +106,7 @@ def extract_rooms_from_image_cv(clean_gray: np.ndarray, bbox: Tuple[int, int, in
             "dimensionsText": f"{round(relW * width_m, 1)} m x {round(relD * length_m, 1)} m"
         })
 
-    if len(rooms) < 4:
+    if len(rooms) < 2:
         from .room_reconstruction import reconstruct_room_topology
         rooms = reconstruct_room_topology(bbox, width_m, length_m)
 
