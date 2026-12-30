@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: beyond-2d-api
+    runtime: docker
+    dockerfilePath: ./backend-python/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        value: https://beyond-2-d.vercel.app,http://localhost:3000
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: AI_ENABLED
+        value: "true"
