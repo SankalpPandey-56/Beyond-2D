@@ -5678,24 +5678,24 @@ function initFireflies() {
       });
 
       document.addEventListener("dragover", (e) => {
+        if (e.target === modalFileInput) return;
         e.preventDefault();
-        e.stopPropagation();
         if (e.dataTransfer) e.dataTransfer.dropEffect = "copy";
         setDragHighlight(true);
       });
 
       document.addEventListener("dragleave", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
+        if (e.target === modalFileInput) return;
         dragDepth = Math.max(0, dragDepth - 1);
         if (dragDepth === 0) setDragHighlight(false);
       });
 
       document.addEventListener("drop", (e) => {
-        e.preventDefault();
-        e.stopPropagation();
         dragDepth = 0;
         setDragHighlight(false);
+        // Let the native <input type="file"> inside the upload modal handle its own drop
+        if (e.target === modalFileInput) return;
+        e.preventDefault();
 
         let droppedFile = null;
         if (e.dataTransfer?.files && e.dataTransfer.files.length > 0) {
@@ -5709,7 +5709,10 @@ function initFireflies() {
           }
         }
         if (droppedFile) {
+          closeUploadModal();
           handleBlueprintUpload(droppedFile);
+        } else {
+          showDemoBanner("Couldn't read a file from that drop — click 'Select Blueprint File' or press Cmd+V to paste.");
         }
       });
 
